@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Aljabar Simpel</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background: #eef2f7; padding: 20px; }
+        .container { background: white; max-width: 350px; margin: auto; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        h2 { color: #333; margin-bottom: 5px; }
+        #soal-ke { font-size: 14px; color: #888; margin-bottom: 20px; }
+        #persamaan { font-size: 28px; font-weight: bold; color: #2d3436; margin: 20px 0; background: #f9f9f9; padding: 15px; border-radius: 10px; }
+        input { width: 80px; padding: 12px; font-size: 20px; border: 2px solid #ddd; border-radius: 10px; text-align: center; outline: none; }
+        input:focus { border-color: #6c5ce7; }
+        button { padding: 12px 25px; font-size: 18px; background: #6c5ce7; color: white; border: none; border-radius: 10px; cursor: pointer; margin-top: 15px; width: 100%; }
+        #feedback { margin-top: 20px; font-weight: bold; min-height: 24px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Aljabar Dasar</h2>
+    <div id="soal-ke">Soal 1 dari 5</div>
+    
+    <div id="persamaan">2x + 4 = 12</div>
+    
+    <p>Berapakah nilai <b>x</b>?</p>
+    <input type="number" id="inputJawaban" placeholder="?">
+    <button onclick="cekJawaban()">Cek Jawaban</button>
+    
+    <div id="feedback"></div>
+</div>
+
+<script>
+    // Daftar Soal dan Jawaban (Langsung di sini)
+    const daftarSoal = [
+        { teks: "2x + 4 = 12", jawaban: 4 },
+        { teks: "3x - 5 = 10", jawaban: 5 },
+        { teks: "5x + 2 = 17", jawaban: 3 },
+        { teks: "4x / 2 = 8",  jawaban: 4 },
+        { teks: "x + 15 = 25", jawaban: 10 }
+    ];
+
+    let indeksSekarang = 0;
+
+    function cekJawaban() {
+        const input = document.getElementById('inputJawaban');
+        const feedback = document.getElementById('feedback');
+        const userAns = parseInt(input.value);
+
+        if (userAns === daftarSoal[indeksSekarang].jawaban) {
+            feedback.innerHTML = "Benar! 🎉";
+            feedback.style.color = "#27ae60";
+            
+            // Lanjut ke soal berikutnya setelah 1 detik
+            setTimeout(() => {
+                indeksSekarang++;
+                if (indeksSekarang < daftarSoal.length) {
+                    updateSoal();
+                } else {
+                    tamat();
+                }
+            }, 1000);
+        } else {
+            feedback.innerHTML = "Salah, coba hitung lagi.. ❌";
+            feedback.style.color = "#e74c3c";
+        }
+    }
+
+    function updateSoal() {
+        document.getElementById('persamaan').innerText = daftarSoal[indeksSekarang].teks;
+        document.getElementById('soal-ke').innerText = `Soal ${indeksSekarang + 1} dari ${daftarSoal.length}`;
+        document.getElementById('inputJawaban').value = "";
+        document.getElementById('feedback').innerText = "";
+    }
+
+    function tamat() {
+        document.querySelector('.container').innerHTML = "<h2>Luar Biasa! ✨</h2><p>Semua soal sudah selesai dijawab.</p><button onclick='location.reload()'>Main Lagi</button>";
+    }
+</script>
+
+</body>
+</html>
